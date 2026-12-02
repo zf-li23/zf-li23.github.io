@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Zhefu Li</title>
+  <meta name="description" content="Zhefu Li — undergraduate in Biological Sciences at Tsinghua University, working on imaging-based spatial omics.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231b6f8f'/%3E%3Ctext x='16' y='21.5' font-family='Arial,sans-serif' font-size='14' font-weight='700' fill='%23fff' text-anchor='middle'%3EZL%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #ffffff;
+      --band: #f3f5f6;
+      --fg: #1f2427;
+      --muted: #5b6469;
+      --line: #dfe3e6;
+      --accent: #1b6f8f;
+      --accent-ink: #ffffff;
+      --accent-soft: #e6f1f5;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #121618;
+        --band: #1a2023;
+        --fg: #e6eaec;
+        --muted: #a2adb2;
+        --line: #2c3539;
+        --accent: #6fc0dc;
+        --accent-ink: #0f2a35;
+        --accent-soft: #1a2c34;
+      }
+    }
+    :root[data-theme="dark"] {
+      --bg: #121618;
+      --band: #1a2023;
+      --fg: #e6eaec;
+      --muted: #a2adb2;
+      --line: #2c3539;
+      --accent: #6fc0dc;
+      --accent-ink: #0f2a35;
+      --accent-soft: #1a2c34;
+    }
+
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--fg);
+      font: 17px/1.6 "Source Sans 3", -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 0 16px; }
+
+    /* top bar */
+    .topbar { border-bottom: 1px solid var(--line); }
+    .topbar .wrap { display: flex; align-items: center; justify-content: space-between; height: 52px; }
+    .brand { font-weight: 700; letter-spacing: 0.02em; color: var(--fg); }
+    .brand:hover { text-decoration: none; }
+    .nav { display: flex; align-items: center; gap: 20px; font-size: 15px; }
+    .nav a { color: var(--muted); }
+    .nav a:hover { color: var(--fg); text-decoration: none; }
+    #theme {
+      font: inherit; font-size: 14px; color: var(--muted); background: none; cursor: pointer;
+      border: 1px solid var(--line); border-radius: 999px; width: 32px; height: 28px;
+    }
+    #theme:hover { color: var(--fg); border-color: var(--muted); }
+
+    /* profile header band */
+    .hero { background: var(--band); border-bottom: 1px solid var(--line); }
+    .hero .wrap { display: flex; align-items: center; gap: 28px; padding-top: 40px; padding-bottom: 36px; }
+    .avatar {
+      flex: none; width: 112px; height: 112px; border-radius: 50%;
+      background: var(--accent); color: var(--accent-ink);
+      display: flex; align-items: center; justify-content: center;
+      font: 700 40px/1 "Source Serif 4", Georgia, serif; letter-spacing: 0.02em;
+    }
+    .hero h1 { font: 700 38px/1.15 "Source Serif 4", Georgia, serif; margin: 0 0 6px; }
+    .hero h1 .zh { font: 400 22px/1 "Source Sans 3", "PingFang SC", "Microsoft YaHei", sans-serif; color: var(--muted); margin-left: 10px; }
+    .title { margin: 0; font-size: 18px; }
+    .subtitle { margin: 2px 0 0; color: var(--muted); font-size: 16px; }
+
+    /* two-column body */
+    .layout { display: grid; grid-template-columns: 260px 1fr; gap: 48px; padding-top: 36px; padding-bottom: 64px; }
+    aside { font-size: 15.5px; }
+    .side-block { margin-bottom: 28px; }
+    .side-block h4 {
+      margin: 0 0 8px; font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted);
+    }
+    .side-block p, .side-block ul { margin: 0; }
+    .side-block ul { list-style: none; padding: 0; }
+    .side-block li { margin: 4px 0; }
+    .email { word-break: break-all; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--accent); color: var(--accent-ink); font-weight: 600; font-size: 15.5px;
+      padding: 10px 18px; border-radius: 6px;
+    }
+    .btn:hover { text-decoration: none; filter: brightness(1.08); }
+    .btn svg { width: 16px; height: 16px; }
+
+    section { margin-bottom: 40px; scroll-margin-top: 16px; }
+    section > h2 {
+      font: 700 22px/1.3 "Source Serif 4", Georgia, serif;
+      margin: 0 0 14px; padding-bottom: 8px; border-bottom: 2px solid var(--accent);
+    }
+    section p { margin: 0 0 12px; }
+
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+    .tags li { background: var(--accent-soft); color: var(--fg); font-size: 15px; padding: 4px 12px; border-radius: 999px; }
+
+    .entry { display: grid; grid-template-columns: 150px 1fr; gap: 4px 20px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+    .entry:last-child { border-bottom: 0; }
+    .when { color: var(--muted); font-size: 15px; font-variant-numeric: tabular-nums; padding-top: 1px; }
+    .what h3 { margin: 0; font-size: 17.5px; font-weight: 700; }
+    .what .org { margin: 0; }
+    .what .note { margin: 2px 0 0; color: var(--muted); font-size: 15.5px; }
+    .what ul { margin: 6px 0 0; padding-left: 18px; }
+    .what li { margin: 3px 0; }
+    .award { color: var(--accent); font-weight: 600; }
+
+    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .card {
+      display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: 8px; padding: 16px 18px;
+      color: inherit; transition: border-color .15s, transform .15s;
+    }
+    .card:hover { border-color: var(--accent); text-decoration: none; transform: translateY(-1px); }
+    .card h3 { margin: 0 0 4px; font-size: 17.5px; color: var(--fg); }
+    .card p { margin: 0 0 12px; color: var(--muted); font-size: 15px; flex: 1; }
+    .card .meta { font-size: 13.5px; color: var(--muted); }
+    .card .go { font-size: 14px; color: var(--accent); margin-top: 6px; }
+
+    .simple { list-style: none; margin: 0; padding: 0; }
+    .simple li { display: flex; justify-content: space-between; gap: 16px; padding: 7px 0; border-bottom: 1px solid var(--line); }
+    .simple li:last-child { border-bottom: 0; }
+    .simple .yr { color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+    footer { border-top: 1px solid var(--line); color: var(--muted); font-size: 13.5px; }
+    footer .wrap { padding-top: 18px; padding-bottom: 28px; }
+
+    @media (max-width: 860px) {
+      .layout { grid-template-columns: 1fr; gap: 8px; }
+      aside { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0 24px; }
+      .cards { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 560px) {
+      .nav a { display: none; }
+      .hero .wrap { flex-direction: column; align-items: flex-start; gap: 16px; padding-top: 28px; }
+      .avatar { width: 84px; height: 84px; font-size: 30px; }
+      .hero h1 { font-size: 30px; }
+      .entry { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="#top">Zhefu Li</a>
+    <nav class="nav">
+      <a href="#research">Research</a>
+      <a href="#resources">Resources</a>
+      <a href="#education">Education</a>
+      <a href="#honors">Honors</a>
+      <a href="CV_Zhefu_Li.pdf">CV</a>
+      <button id="theme" type="button" aria-label="Toggle dark mode">◐</button>
+    </nav>
+  </div>
+</header>
+
+<div class="hero" id="top">
+  <div class="wrap">
+    <div class="avatar" aria-hidden="true">ZL</div>
+    <div>
+      <h1>Zhefu Li<span class="zh">李哲夫</span></h1>
+      <p class="title">Undergraduate, Biological Sciences, Tsinghua University</p>
+      <p class="subtitle">Minor in Computer Science and Technology · Statistics and Data Science Certificate · Tsinghua Xuetang Life Sciences Program</p>
+    </div>
+  </div>
+</div>
+
+<div class="wrap layout">
+  <aside>
+    <div class="side-block">
+      <h4>Contact</h4>
+      <p><a class="email" href="mailto:zf-li23@mails.tsinghua.edu.cn">zf-li23@mails.tsinghua.edu.cn</a></p>
+    </div>
+    <div class="side-block">
+      <h4>Curriculum Vitae</h4>
+      <a class="btn" href="CV_Zhefu_Li.pdf" download>
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v8M4.5 6.5 8 10l3.5-3.5M2.5 13.5h11"/></svg>
+        Download CV
+      </a>
+    </div>
+    <div class="side-block">
+      <h4>Links</h4>
+      <ul>
+        <li><a href="https://github.com/zf-li23">GitHub</a></li>
+        <li><a href="https://zf-li23.github.io/SubCellSpace/">SubCellSpace</a></li>
+        <li><a href="https://zf-li23.github.io/personal-wiki-site/">Personal Wiki</a></li>
+        <li><a href="https://zf-li23.github.io/VirtualCell/">VirtualCell</a></li>
+      </ul>
+    </div>
+  </aside>
+
+  <main>
+    <section id="bio">
+      <h2>Bio</h2>
+      <p>I am a senior undergraduate in Biological Sciences at Tsinghua University, with a minor in Computer Science and a certificate in
+        Statistics and Data Science. I work on computational analysis of imaging-based spatial omics, spatial transcriptomics and
+        spatial proteomics in 2D and 3D: building curated data resources, scalable analysis tools, and models that integrate and
+        generate across modalities.</p>
+      <p>I am an undergraduate researcher with Prof. Xuerui Yang at the Tsinghua School of Life Sciences, and in summer 2026 I was a research
+        intern with Prof. Guolan Lu at the Stanford School of Medicine.</p>
+    </section>
+
+    <section id="interests">
+      <h2>Research Interests</h2>
+      <ul class="tags">
+        <li>Complex living systems and emergence</li>
+        <li>Integrative multi-omics of virtual cells</li>
+        <li>Cell biophysics and mathematical modeling</li>
+        <li>Graph theory and network motifs</li>
+      </ul>
+    </section>
+
+    <section id="research">
+      <h2>Research Experience</h2>
+      <div class="entry">
+        <div class="when">2025.07 – present</div>
+        <div class="what">
+          <h3>Tsinghua University, School of Life Sciences</h3>
+          <p class="note">Undergraduate Researcher · Advisor: Prof. Xuerui Yang</p>
+          <ul>
+            <li><b>SubCellSpace</b>: subcellular spatial transcriptomics database and analysis platform
+              (<a href="https://zf-li23.github.io/SubCellSpace/">data browser</a>)</li>
+            <li><b>OmniSTP</b>: subcellular spatial multi-omics foundational generative model</li>
+          </ul>
+        </div>
+      </div>
+      <div class="entry">
+        <div class="when">2026.06 – 2026.08</div>
+        <div class="what">
+          <h3>Stanford University, School of Medicine, Department of Urology</h3>
+          <p class="note">Research Intern · Advisor: Prof. Guolan Lu</p>
+          <ul>
+            <li><b>CellSpace3D</b>: a scalable, interactive, end-to-end toolbox for 3D spatial proteomics</li>
+          </ul>
+        </div>
+      </div>
+      <div class="entry">
+        <div class="when">2024 – 2026</div>
+        <div class="what">
+          <h3>Tsinghua iGEM Team</h3>
+          <p class="note">Dry-lab Team Leader (2024, 2025) · Advisor (2026)</p>
+          <ul>
+            <li><b>MusCure</b> (2024): muscone-induced IBD cure. <span class="award">Gold Medal, Top 10, Best Presentation</span>;
+              Best Therapeutics Project, Best Model and Inclusivity Award nominations</li>
+            <li><b>DuCon</b> (2025): a dual-microbe system for vinasse recycling through conversion to succinate.
+              <span class="award">Gold Medal</span>; Best Sustainable Development Impact nomination</li>
+            <li><b>NucleArk</b> (2026): a nuclear delivery system based on phase-separating condensates.
+              <span class="award">Gold Medal</span>; Best Model and Inclusivity Award nominations</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="resources">
+      <h2>Resources</h2>
+      <div class="cards">
+        <a class="card" href="https://zf-li23.github.io/SubCellSpace/">
+          <h3>SubCellSpace</h3>
+          <p>A curated database of CosMx, Xenium and MERFISH datasets from GEO. Each sample is processed with one reproducible cell-level
+            pipeline and gets its own report with QC, spatial and UMAP views, clusters and provenance.</p>
+          <span class="meta">1,100+ samples · 160+ GEO series</span>
+          <span class="go">Open data browser →</span>
+        </a>
+        <a class="card" href="https://zf-li23.github.io/personal-wiki-site/">
+          <h3>Personal Wiki</h3>
+          <p>A bilingual (Chinese / English) knowledge base of my undergraduate coursework in mathematics, statistics, computer science,
+            physics, chemistry and biology.</p>
+          <span class="meta">~900 pages · 7 fields</span>
+          <span class="go">Open wiki →</span>
+        </a>
+        <a class="card" href="https://zf-li23.github.io/VirtualCell/">
+          <h3>VirtualCell</h3>
+          <p>Structured reading notes on single-cell and spatial foundation models, perturbation prediction, benchmarks and the
+            "virtual cell" idea, updated as the field evolves.</p>
+          <span class="meta">In progress</span>
+          <span class="go">Open notes →</span>
+        </a>
+      </div>
+    </section>
+
+    <section id="presentations">
+      <h2>Presentations</h2>
+      <div class="entry">
+        <div class="when">2026.09.18</div>
+        <div class="what">
+          <h3>Imaging-Based Spatial Omics: Scaling-up, Multi-Omics Integration, and AI-Driven Analysis</h3>
+          <p class="note">Undergraduate Academic Forum, School of Life Sciences, Tsinghua University · <span class="award">Best Presenter</span></p>
+        </div>
+      </div>
+      <div class="entry">
+        <div class="when">2026.08.14</div>
+        <div class="what">
+          <h3>A Scalable, Interactive, End-to-End Toolbox for 3D Spatial Proteomics</h3>
+          <p class="note">Speed Networking, Annual Urology Research Day, Stanford School of Medicine</p>
+        </div>
+      </div>
+      <div class="entry">
+        <div class="when">2024.10.25</div>
+        <div class="what">
+          <h3>MusCure: A Muscone-Induced Engineered Yeast System for IBD Therapy</h3>
+          <p class="note">Live Stage Talk, iGEM Grand Jamboree, Paris</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="education">
+      <h2>Education</h2>
+      <div class="entry">
+        <div class="when">2023.09 – 2027.08<br>(expected)</div>
+        <div class="what">
+          <h3>Tsinghua University</h3>
+          <p class="org">B.S. in Biological Sciences (major) · Computer Science and Technology (minor) · Statistics and Data Science (certificate)</p>
+          <p class="note">Selected for the Tsinghua Xuetang Life Sciences Program; class monitor</p>
+        </div>
+      </div>
+      <div class="entry">
+        <div class="when">2025.08</div>
+        <div class="what">
+          <h3>Westlake University</h3>
+          <p class="note">"Frontiers of Life Sciences" International Undergraduate Summer School</p>
+        </div>
+      </div>
+      <div class="entry">
+        <div class="when">2024.08</div>
+        <div class="what">
+          <h3>Peking University</h3>
+          <p class="note">Quantitative Biology Summer School</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="honors">
+      <h2>Honors &amp; Awards</h2>
+      <ul class="simple">
+        <li><span><b>National Scholarship</b>, Ministry of Education of China</span><span class="yr">2026</span></li>
+        <li><span><b>Merit Student</b>, Tsinghua University</span><span class="yr">2026</span></li>
+        <li><span><b>Comprehensive Excellence Scholarship (First Class)</b>, Tsinghua University</span><span class="yr">2024, 2025</span></li>
+        <li><span><b>Social Work Excellence Scholarship (First Class)</b>, Tsinghua University</span><span class="yr">2024, 2025</span></li>
+        <li><span><b>Honorable Mention</b>, Interdisciplinary Contest in Modeling (ICM), team leader</span><span class="yr">2025</span></li>
+        <li><span><b>Five-Star Bauhinia Volunteer</b>, Tsinghua University</span><span class="yr">2025</span></li>
+        <li><span><b>Outstanding Student Cadre</b>, Tsinghua University</span><span class="yr">2024</span></li>
+        <li><span><b>Gold Medal</b>, China National Biology Olympiad (CNBO); selected for the national training team</span><span class="yr">2022</span></li>
+      </ul>
+    </section>
+
+    <section id="teaching">
+      <h2>Teaching &amp; Mentoring</h2>
+      <ul class="simple">
+        <li><span>Teaching Assistant, Writing and Communication</span><span class="yr">2026</span></li>
+        <li><span>Teaching Assistant, Integrated Practice of General Biology in Field</span><span class="yr">2025</span></li>
+        <li><span>Peer Mentor, Classes Bio42 &amp; Bio52, School of Life Sciences</span><span class="yr">2024, 2025</span></li>
+      </ul>
+    </section>
+  </main>
+</div>
+
+<footer>
+  <div class="wrap">© 2026 Zhefu Li · Last updated December 2026</div>
+</footer>
+
+<script>
+  (function () {
+    var root = document.documentElement, btn = document.getElementById('theme');
+    function get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+    function set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+    var theme = get('theme');
+    if (theme === 'light' || theme === 'dark') root.setAttribute('data-theme', theme);
+    btn.addEventListener('click', function () {
+      var dark = root.getAttribute('data-theme') === 'dark' ||
+        (!root.getAttribute('data-theme') && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      theme = dark ? 'light' : 'dark'; root.setAttribute('data-theme', theme); set('theme', theme);
+    });
+  })();
+</script>
+</body>
+</html>
